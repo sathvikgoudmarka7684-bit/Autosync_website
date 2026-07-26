@@ -26,8 +26,8 @@
       <!-- Brand Logo / Badge Left -->
       <div class="nav-left">
         <a href="#" class="brand-badge">
-          <span class="brand-icon">📋⚡</span>
-          <span class="brand-name">AUTOSYNC // CLIPBOARD</span>
+          <img src="logo.png" alt="Orbit.7 Logo" class="brand-logo-img">
+          <span class="brand-name">Orbit.7</span>
         </a>
       </div>
 
@@ -95,42 +95,45 @@
     <!-- UI Overlay Grid Framing Central Raccoon (z-index: 3, for cards & controls) -->
     <div class="hero-ui-frame">
       
-      <!-- Left Side Text Box (Android APK Focus) -->
-      <div class="hero-side hero-left">
-        <div class="info-card">
-          <span class="card-index">01 // ANDROID APP</span>
-          <h2 class="card-title">ANDROID APK BUILD</h2>
-          <p class="card-desc">Lightweight mobile background service. Instant copy-to-sync with quick settings tile & notification widget.</p>
-          <div class="card-stats">
-            <div class="stat-item">
-              <span class="stat-num">&lt;20ms</span>
-              <span class="stat-lbl">SYNC LATENCY</span>
+      <!-- Cards Row: side-by-side on mobile, left/right framing on desktop -->
+      <div class="hero-cards-row">
+        <!-- Left Side Text Box (Android APK Focus) -->
+        <div class="hero-side hero-left">
+          <div class="info-card">
+            <span class="card-index">01 // ANDROID APP</span>
+            <h2 class="card-title">ANDROID APK BUILD</h2>
+            <p class="card-desc">Lightweight mobile background service. Instant copy-to-sync with quick settings tile &amp; notification widget.</p>
+            <div class="card-stats">
+              <div class="stat-item">
+                <span class="stat-num">&lt;20ms</span>
+                <span class="stat-lbl">SYNC LATENCY</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">E2EE</span>
+                <span class="stat-lbl">AES-256 ENCRYPT</span>
+              </div>
             </div>
-            <div class="stat-item">
-              <span class="stat-num">E2EE</span>
-              <span class="stat-lbl">AES-256 ENCRYPT</span>
-            </div>
+            <button class="action-btn download-btn" onclick="openDrawer('downloads')">
+              DOWNLOAD APK (ANDROID) <span>🤖</span>
+            </button>
           </div>
-          <button class="action-btn download-btn" onclick="openDrawer('downloads')">
-            DOWNLOAD APK (ANDROID) <span>🤖</span>
-          </button>
         </div>
-      </div>
 
-      <!-- Right Side Text Box (Windows Git Focus) -->
-      <div class="hero-side hero-right">
-        <div class="info-card">
-          <span class="card-index">02 // WINDOWS CLIENT</span>
-          <h2 class="card-title">WINDOWS GIT REPO</h2>
-          <p class="card-desc">Native tray utility for Windows 10/11. Clone the repo, view source code, or download compiled binaries.</p>
-          <div class="card-tags">
-            <span class="tag">WINDOWS 10/11</span>
-            <span class="tag">OPEN SOURCE</span>
-            <span class="tag">TRAY APP</span>
+        <!-- Right Side Text Box (Windows Git Focus) -->
+        <div class="hero-side hero-right">
+          <div class="info-card">
+            <span class="card-index">02 // WINDOWS CLIENT</span>
+            <h2 class="card-title">WINDOWS GIT REPO</h2>
+            <p class="card-desc">Native tray utility for Windows 10/11. Clone the repo, view source code, or download compiled binaries.</p>
+            <div class="card-tags">
+              <span class="tag">WINDOWS 10/11</span>
+              <span class="tag">OPEN SOURCE</span>
+              <span class="tag">TRAY APP</span>
+            </div>
+            <a href="https://github.com/sathvikgoudmarka7684-bit/Autosync_website" target="_blank" class="action-btn git-btn" onclick="playUiClick(700)">
+              GET ON GITHUB (WINDOWS) <span>🐙</span>
+            </a>
           </div>
-          <a href="https://github.com" target="_blank" class="action-btn git-btn" onclick="playUiClick(700)">
-            GET ON GITHUB (WINDOWS) <span>🐙</span>
-          </a>
         </div>
       </div>
 
@@ -143,14 +146,7 @@
           </div>
         </div>
 
-        <div class="bottom-col bottom-center-col">
-          <a href="#featured-grid" class="scroll-down-btn" id="scroll-btn">
-            <span class="scroll-label">SCROLL TO DOWNLOAD</span>
-            <div class="scroll-mouse">
-              <div class="scroll-dot"></div>
-            </div>
-          </a>
-        </div>
+
 
         <div class="bottom-col bottom-right-col">
           <button class="sound-toggle-btn" id="sound-btn" onclick="toggleAudio()">
@@ -165,6 +161,13 @@
     </div>
 
   </main>
+
+  <!-- Glowing Section Divider -->
+  <div class="glow-divider">
+    <div class="line"></div>
+    <div class="icon-circle">⚡</div>
+    <div class="line"></div>
+  </div>
 
   <!-- Interactive Downloads & Features Section Below Hero -->
   <section class="portfolio-section" id="featured-grid">
@@ -188,11 +191,12 @@
         <!-- Platform Card 1: Android APK -->
         <article class="project-card" data-category="android">
           <div class="project-media gradient-bg-1">
+            <img src="android-full.png" class="promo-image android-img" alt="Android APK">
             <div class="project-overlay">
               <span class="proj-year">v2.4.0 APK</span>
               <h3>ANDROID APK PACKAGE</h3>
               <p>Direct download APK for all Android devices (Android 8.0+). Background auto-sync service included.</p>
-              <button class="proj-link" onclick="triggerApkDownload()">DOWNLOAD APK (12.4 MB) 🤖</button>
+              <button class="proj-link" onclick="triggerApkDownload()">DOWNLOAD APK (190 MB) 🤖</button>
             </div>
           </div>
           <div class="project-meta">
@@ -204,11 +208,12 @@
         <!-- Platform Card 2: Windows Git -->
         <article class="project-card" data-category="windows">
           <div class="project-media gradient-bg-2">
+            <img src="windows-full.png" class="promo-image windows-img" alt="Windows Desktop Client">
             <div class="project-overlay">
               <span class="proj-year">GIT REPOSITORY</span>
               <h3>WINDOWS DESKTOP CLIENT</h3>
               <p>Clone git repo or download compiled `.exe` / `.msi` setup for Windows 10/11 system tray integration.</p>
-              <a href="https://github.com" target="_blank" class="proj-link" style="text-decoration:none; display:inline-block;">VIEW ON GITHUB 🐙</a>
+              <a href="https://github.com/sathvikgoudmarka7684-bit/Autosync_website" target="_blank" class="proj-link" style="text-decoration:none; display:inline-block;">VIEW ON GITHUB 🐙</a>
             </div>
           </div>
           <div class="project-meta">
@@ -220,6 +225,7 @@
         <!-- Feature Card 3: Security & Encryption -->
         <article class="project-card" data-category="security">
           <div class="project-media gradient-bg-3">
+            <img src="sheild.png" class="promo-image security-img" alt="Security Shield">
             <div class="project-overlay">
               <span class="proj-year">SECURITY</span>
               <h3>ZERO-KNOWLEDGE E2EE</h3>
@@ -236,6 +242,7 @@
         <!-- Feature Card 4: Quick Pairing -->
         <article class="project-card" data-category="android">
           <div class="project-media gradient-bg-4">
+            <img src="Scanner.png" class="promo-image scanner-img" alt="QR Scanner">
             <div class="project-overlay">
               <span class="proj-year">PAIRING</span>
               <h3>QR CODE INSTANT PAIR</h3>

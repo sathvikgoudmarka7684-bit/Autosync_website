@@ -122,8 +122,12 @@ body:hover .custom-cursor { opacity: 1; }
   box-shadow: 0 0 20px var(--color-accent-glow);
 }
 
-.brand-icon {
-  font-size: 1.1rem;
+.brand-logo-img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) invert(1);
 }
 
 /* Minimalist Top-Center Navigation Bar */
@@ -411,8 +415,13 @@ body:hover .custom-cursor { opacity: 1; }
 }
 
 /* Enable pointer events on interactive UI elements only */
-.hero-top, .hero-side, .hero-bottom {
+.hero-top, .hero-side, .hero-bottom, .hero-cards-row {
   pointer-events: auto;
+}
+
+/* On desktop, the cards-row is transparent to grid layout */
+.hero-cards-row {
+  display: contents;
 }
 
 /* Top Headline Above Artwork */
@@ -722,13 +731,47 @@ body:hover .custom-cursor { opacity: 1; }
   box-shadow: 0 0 30px rgba(85, 235, 120, 0.5);
 }
 
+/* --- Glowing Section Divider --- */
+.glow-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: #040604;
+  position: relative;
+  z-index: 20;
+  padding: 3rem 0;
+}
+
+.glow-divider .line {
+  flex-grow: 1;
+  height: 1px;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent-glow);
+  opacity: 0.6;
+}
+
+.glow-divider .icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  box-shadow: inset 0 0 15px rgba(85, 235, 120, 0.1), 0 0 15px rgba(85, 235, 120, 0.2);
+  margin: 0 15px;
+  flex-shrink: 0;
+  background: #000;
+}
+
 /* --- Portfolio Grid Section Below Hero --- */
 .portfolio-section {
   position: relative;
   z-index: 10;
   background-color: #040604;
-  padding: 7rem 2rem;
-  border-top: 1px solid var(--border-subtle);
+  padding: 5rem 2rem 7rem 2rem;
 }
 
 .section-container {
@@ -812,6 +855,80 @@ body:hover .custom-cursor { opacity: 1; }
   height: 380px;
   position: relative;
   overflow: hidden;
+}
+
+.promo-image {
+  position: absolute;
+  top: -15%;
+  width: 200%;
+  height: 130%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+  opacity: 0.95;
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 70%);
+  mask-image: linear-gradient(to bottom, black 40%, transparent 70%);
+}
+
+/* Standalone full Android image styling */
+.android-img {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  object-fit: contain;
+  object-position: center top;
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform-origin: center center;
+  padding: 1rem;
+}
+
+/* Standalone full Windows image styling */
+.windows-img {
+  width: 135%;
+  height: 135%;
+  top: -15%;
+  left: -10%;
+  object-fit: contain;
+  object-position: center center;
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform-origin: center center;
+  padding: 0;
+}
+
+/* Standalone full Security Shield image styling */
+.security-img {
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
+  object-fit: contain;
+  object-position: center center;
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform-origin: center center;
+  padding: 0;
+  opacity: 0.9;
+}
+
+/* Standalone full Scanner image styling */
+.scanner-img {
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
+  object-fit: contain;
+  object-position: center center;
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform-origin: center center;
+  padding: 0;
+  opacity: 0.9;
+}
+
+.project-card:hover .promo-image {
+  transform: scale(1.05);
 }
 
 .gradient-bg-1 { background: linear-gradient(135deg, #111a13 0%, #1c2b1f 100%); }
@@ -1045,7 +1162,11 @@ body:hover .custom-cursor { opacity: 1; }
   box-shadow: 0 0 25px rgba(85, 235, 120, 0.4);
 }
 
-/* --- Responsive Media Queries --- */
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+/* --- Large Tablet (≤1200px) --- */
 @media (max-width: 1200px) {
   .hero-ui-frame {
     grid-template-columns: 280px 1fr 280px;
@@ -1055,43 +1176,438 @@ body:hover .custom-cursor { opacity: 1; }
   .info-card { max-width: 270px; }
 }
 
+/* ==========================================================================
+   TABLET + MOBILE (≤768px)
+   Complete layout change: hero becomes a scrollable column
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* --- Navbar --- */
+  .navbar-wrapper { padding: 0.85rem 1rem; }
+  .nav-center { display: none; }
+  .availability-pill { display: none; }
+
+  /* --- Hero: switch from absolute overlay to normal block flow --- */
+  .hero-section {
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    overflow-x: hidden !important;
+    padding-top: 0;
+    background-color: var(--bg-dark);
+  }
+
+  /* Hide desktop-only interactive layers */
+  .hero-spotlight-reveal,
+  .hero-spotlight-lens,
+  .hero-grid-svg {
+    display: none !important;
+  }
+
+  /* 1. HEADLINE — first element in column flow */
+  .hero-backdrop-headline {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    padding: 88px 1rem 0.5rem !important;
+    order: 1;
+  }
+
+  .backdrop-headline-text {
+    font-size: clamp(1.5rem, 7vw, 2.4rem) !important;
+    line-height: 1.15 !important;
+    word-break: normal !important;
+  }
+
+  .headline-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* 2. ANIMAL IMAGE — second element */
+  .hero-image-wrapper {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0.25rem 0 0.75rem !important;
+    order: 2;
+  }
+
+  .hero-center-img {
+    max-width: 65vw !important;
+    max-height: 36vh !important;
+    object-fit: contain !important;
+  }
+
+  /* 3. UI FRAME — third element, contains cards + bottom bar */
+  .hero-ui-frame {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    /* Remove the grid, use simple flex column */
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 0 0.85rem 1rem !important;
+    order: 3;
+    max-width: 100% !important;
+  }
+
+  /* 4. CARDS ROW — two cards side by side */
+  .hero-cards-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.65rem !important;
+    margin-bottom: 0.85rem !important;
+    width: 100% !important;
+  }
+
+  .hero-side {
+    display: block !important;
+  }
+
+  .hero-left,
+  .hero-right {
+    display: block !important;
+  }
+
+  .info-card {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0.9rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .card-index { font-size: 0.6rem; }
+  .card-title { font-size: 0.8rem; }
+  .card-desc { font-size: 0.7rem; margin-bottom: 0.65rem; }
+  .card-stats { gap: 0.65rem; margin-bottom: 0.65rem; padding-top: 0.5rem; }
+  .stat-num { font-size: 0.95rem; }
+  .stat-lbl { font-size: 0.58rem; }
+  .card-tags { gap: 0.3rem; margin-bottom: 0.65rem; }
+  .tag { font-size: 0.58rem; padding: 0.18rem 0.45rem; }
+
+  .action-btn {
+    font-size: 0.65rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  /* 5. BOTTOM BAR — scroll hint + CTA buttons */
+  .hero-bottom {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 0.65rem !important;
+    padding: 0.65rem 0 0.5rem !important;
+    width: 100% !important;
+  }
+
+  /* Hide left col (clock/encryption text) and scroll indicator on mobile */
+  .bottom-col.bottom-left-col { display: none !important; }
+  .bottom-col.bottom-center-col { display: none !important; }
+
+  /* Right col buttons full-width centered */
+  .bottom-col.bottom-right-col {
+    display: flex !important;
+    gap: 0.5rem !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  .sound-toggle-btn {
+    font-size: 0.7rem;
+    padding: 0.5rem 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .primary-cta-btn {
+    font-size: 0.75rem;
+    padding: 0.6rem 1.1rem;
+    flex-shrink: 0;
+  }
+
+  /* --- Downloads section --- */
+  .portfolio-section {
+    padding: 3.5rem 1rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Filter pills: single scrollable row, no wrapping */
+  .filter-pills {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    border-radius: 100px !important;
+    gap: 0.25rem !important;
+    padding: 0.3rem !important;
+    scrollbar-width: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .filter-pills::-webkit-scrollbar { display: none; }
+
+  .filter-btn {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    padding: 0.45rem 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* Downloads grid: single column */
+  .grid-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-media { height: 280px; }
+
+  .project-overlay h3 { font-size: 1.4rem; }
+
+  /* Drawer */
+  .location-clock { display: none; }
+  .drawer-panel { padding: 2rem 1.25rem; }
+}
+
+/* ==========================================================================
+   SMALL PHONES (≤430px) — further tighten spacing
+   ========================================================================== */
+@media (max-width: 430px) {
+  .hero-backdrop-headline {
+    padding: 80px 0.75rem 0.4rem !important;
+  }
+
+  .backdrop-headline-text {
+    font-size: clamp(1.3rem, 8.5vw, 2rem) !important;
+  }
+
+  .hero-center-img {
+    max-width: 72vw !important;
+    max-height: 32vh !important;
+  }
+
+  /* Stack cards vertically on very small phones */
+  .hero-cards-row {
+    grid-template-columns: 1fr !important;
+    gap: 0.65rem !important;
+  }
+
+  .hero-ui-frame {
+    padding: 0 0.75rem 0.85rem !important;
+  }
+
+  .project-media { height: 240px; }
+}
+
+
+
 @media (max-width: 992px) {
   .navbar-wrapper { padding: 1rem; }
   .availability-pill { display: none; }
-  
-  .hero-ui-frame {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto auto;
-    grid-template-areas:
-      "top"
-      "left"
-      "right"
-      "bottom";
-    gap: 1rem;
-    padding-top: 5rem;
+
+  /* Hero becomes a scroll-through column */
+  .hero-section {
+    height: auto !important;
+    min-height: 100svh;
+    display: block !important;
+    overflow-x: hidden;
+    padding-top: 0;
   }
 
-  .hero-left, .hero-right {
+  /* 1. Headline: pull out of absolute positioning into normal flow */
+  .hero-backdrop-headline {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center;
+    padding: 100px 1.25rem 0.75rem;
+    z-index: 1;
+  }
+
+  .backdrop-headline-text {
+    font-size: clamp(1.3rem, 5vw, 2.2rem) !important;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  /* 2. Animal image: pull out of absolute positioning */
+  .hero-image-wrapper {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    display: flex;
     justify-content: center;
+    align-items: center;
+    padding: 0.5rem 0 1rem;
+    z-index: 2;
+  }
+
+  .hero-center-img {
+    max-width: 70vw !important;
+    max-height: 38vh !important;
+    object-fit: contain;
+  }
+
+  /* Hide desktop-only elements */
+  .hero-spotlight-reveal,
+  .hero-spotlight-lens,
+  .hero-grid-svg {
+    display: none !important;
+  }
+
+  /* 3. UI Frame: normal flow block, full width */
+  .hero-ui-frame {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    padding: 0 1rem 1.5rem !important;
+    z-index: 3;
+  }
+
+  /* Cards wrapper: 2 col side by side on tablets */
+  .hero-cards-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Each card side takes full column */
+  .hero-side {
+    display: block !important;
+    justify-content: initial !important;
   }
 
   .info-card {
     max-width: 100%;
+    padding: 1.1rem;
   }
 
+  .card-title { font-size: 0.9rem; }
+
+  .card-desc {
+    font-size: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .card-stats {
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .stat-num { font-size: 1.05rem; }
+
+  /* Bottom bar */
+  .hero-bottom {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+  }
+
+  .bottom-col.bottom-left-col { display: none; }
+
+  /* Downloads grid below hero */
   .grid-container {
     grid-template-columns: 1fr;
   }
-  
-  .hero-center-img {
-    max-width: 90vw;
-    max-height: 50vh;
-  }
 }
 
+/* ============================================================
+   SMALL PHONES: Adjustments for ≤600px
+   ============================================================ */
 @media (max-width: 600px) {
   .nav-center { display: none; }
-  .hero-headline { font-size: 1.8rem; }
   .location-clock { display: none; }
-  .drawer-panel { padding: 2rem 1.5rem; }
+  .drawer-panel { padding: 2rem 1.25rem; }
+
+  .hero-backdrop-headline {
+    padding: 90px 1rem 0.5rem;
+  }
+
+  .backdrop-headline-text {
+    font-size: clamp(1.1rem, 6.5vw, 1.8rem) !important;
+  }
+
+  .hero-center-img {
+    max-width: 78vw !important;
+    max-height: 34vh !important;
+  }
+
+  .headline-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Stack cards vertically on phones */
+  .hero-cards-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .info-card { padding: 1rem; }
+
+  .sound-toggle-btn {
+    font-size: 0.7rem;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .primary-cta-btn {
+    font-size: 0.72rem;
+    padding: 0.55rem 1rem;
+  }
+
+  .portfolio-section {
+    padding: 4rem 1rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .filter-pills {
+    flex-wrap: wrap;
+    border-radius: 12px;
+    gap: 0.35rem;
+  }
+
+  .project-media { height: 260px; }
+
+  .project-overlay h3 { font-size: 1.3rem; }
+}
+
+/* ── Hide scroll indicator on all mobile/tablet viewports ── */
+@media (max-width: 992px) {
+  .scroll-down-btn,
+  .bottom-col.bottom-center-col {
+    display: none !important;
+  }
 }

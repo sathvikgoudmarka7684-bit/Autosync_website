@@ -249,25 +249,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* --------------------------------------------------
-   * 3. Simulated APK Download Trigger
+   * 3. Real APK Download Trigger
    * -------------------------------------------------- */
   window.triggerApkDownload = function() {
     playUiClick(900, 'triangle');
-    
-    // Create temporary download link for APK
-    const dummyApkContent = "AutoSync Clipboard Android APK Package v2.4.0 Binary Data";
-    const blob = new Blob([dummyApkContent], { type: "application/vnd.android.package-archive" });
-    const url = URL.createObjectURL(blob);
-    
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "AutoSync-Clipboard-v2.4.0.apk";
+
+    // Direct link to the real APK file served from the website root
+    const a = document.createElement('a');
+    a.href = 'app-debug.apk';
+    a.download = 'AutoSync-Clipboard.apk';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    alert("🤖 AutoSync Clipboard Android APK (v2.4.0) download started! Check your downloads folder.");
   };
 
 
@@ -285,16 +278,16 @@ document.addEventListener('DOMContentLoaded', () => {
       
       <div style="background: rgba(255,255,255,0.04); padding: 1.25rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(85,235,120,0.3);">
         <h3 style="color: #55eb78; font-size: 1.1rem; margin-bottom: 0.4rem;">🤖 ANDROID APK PACKAGE</h3>
-        <p style="font-size: 0.85rem; color: #9BA49E; margin-bottom: 1rem;">Version 2.4.0 (Stable) • 12.4 MB • Android 8.0+</p>
-        <button class="form-submit-btn" style="width: 100%; font-size: 0.85rem;" onclick="triggerApkDownload()">
+        <p style="font-size: 0.85rem; color: #9BA49E; margin-bottom: 1rem;">Debug Build • 190 MB • Android 8.0+</p>
+        <a href="app-debug.apk" download="AutoSync-Clipboard.apk" class="form-submit-btn" style="display:block; text-align:center; text-decoration:none; font-size: 0.85rem;">
           DOWNLOAD APK FILE (.APK) ⚡
-        </button>
+        </a>
       </div>
 
       <div style="background: rgba(255,255,255,0.04); padding: 1.25rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.1);">
         <h3 style="color: #FFF; font-size: 1.1rem; margin-bottom: 0.4rem;">🐙 WINDOWS CLIENT (GITHUB)</h3>
         <p style="font-size: 0.85rem; color: #9BA49E; margin-bottom: 1rem;">Clone repository, build from source, or download Windows installer.</p>
-        <a href="https://github.com" target="_blank" class="form-submit-btn" style="display: block; text-align: center; text-decoration: none; background: #24292e; color: #FFF; border: 1px solid rgba(255,255,255,0.2);">
+        <a href="https://github.com/sathvikgoudmarka7684-bit/Autosync_website" target="_blank" class="form-submit-btn" style="display: block; text-align: center; text-decoration: none; background: #24292e; color: #FFF; border: 1px solid rgba(255,255,255,0.2);">
           OPEN GITHUB REPOSITORY ↗
         </a>
       </div>
@@ -360,12 +353,12 @@ document.addEventListener('DOMContentLoaded', () => {
       <h2>GITHUB REPOSITORY</h2>
       <p>AutoSync Clipboard is 100% open-source software built for transparency and security.</p>
       <ul class="drawer-list">
-        <li><span class="title">REPOSITORY</span><span class="detail">github.com/autosync-clipboard</span></li>
+        <li><span class="title">REPOSITORY</span><span class="detail">github.com/sathvikgoudmarka7684-bit</span></li>
         <li><span class="title">STARS</span><span class="detail">⭐ 1,420+</span></li>
         <li><span class="title">STACK</span><span class="detail">KOTLIN (ANDROID) + RUST/C# (WINDOWS)</span></li>
         <li><span class="title">CONTRIBUTIONS</span><span class="detail">PULL REQUESTS WELCOME</span></li>
       </ul>
-      <a href="https://github.com" target="_blank" class="form-submit-btn" style="display: block; text-align: center; text-decoration: none;">
+      <a href="https://github.com/sathvikgoudmarka7684-bit/Autosync_website" target="_blank" class="form-submit-btn" style="display: block; text-align: center; text-decoration: none;">
         VISIT GITHUB REPOSITORY ↗
       </a>
     `,
